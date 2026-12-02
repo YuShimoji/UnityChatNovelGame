@@ -1,5 +1,7 @@
 using System.Linq;
 using NarrativeGen;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using ProjectFoundPhone.Data;
 
 namespace ProjectFoundPhone.Core
@@ -7,6 +9,30 @@ namespace ProjectFoundPhone.Core
     // The SDK owns the game state. A disclosure has no choice ID and cannot advance it.
     public static class NarrativeGenAdventurePage
     {
+        public static NarrativeModel LoadModelOrPremise(string json)
+        {
+            var obj = JObject.Parse(json);
+            if (obj["nodes"] != null) return Engine.LoadModel(json);
+            if (obj["entities"] != null && obj["characters"] != null && (obj["scene"] != null || obj["stages"] != null))
+            {
+                return PremiseStoryGenerator.GenerateStory(PremiseStoryGenerator.FromJson(json)).Model;
+            }
+            return Engine.LoadModel(json);
+        }
+
+        public static string ExtractTitle(string json, string fallback)
+        {
+            try
+            {
+                var obj = JObject.Parse(json);
+                return (string)obj["variables"]?["依頼名"] ?? (string)obj["title"] ?? fallback;
+            }
+            catch (JsonException)
+            {
+                return fallback;
+            }
+        }
+
         internal static string ChoiceLabel(string role, ScreenChoice choice)
         {
             if (role == ScreenFrame.RoleTravel) return "→ " + choice.Text;

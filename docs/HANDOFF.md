@@ -1,6 +1,6 @@
 # Handoff
 
-最終更新: 2026-11-27
+最終更新: 2026-12-03
 
 会話ログなしで再開するための唯一のライブ現在地。履歴は追記せず Git に委ねる。詳細な監修判断は `docs/SUPERVISOR_REPORT.md`、環境条件は `docs/runtime-state.md` を参照する。
 
@@ -8,7 +8,7 @@
 
 - 汎用アドベンチャーの作業ブランチは `adventure-reader`。Unity 6000.4.9f1で [TitleScene](../Assets/Scenes/TitleScene.unity) を開いて Play。作品一覧から WritingPage の日記・聞き込み4作とゲームブック分岐デモを読む、NarrativeGen の「藍布の耳」を遊ぶ、または FoundPhone の本編を開始できる。
 - セーブのファイル操作を `SaveSlotStorage`、分岐中の取得情報・持ち帰り選択を `BranchThreadSession` に分離した。Yarnの呼び出し、セーブJSON、スロット番号は既存の契約を使う。
-- NarrativeGen SDK `43dc307` をUnityへ固定参照。試遊はSDKの画面フレーム（NarrativeGenの[SP-SCREEN-001](https://github.com/YuShimoji/NarrativeGen/blob/main/docs/specs/screen-frame.md)）を `NarrativeGenChatScreen` がチャットへ描く。Studioの会話窓と同じく、話者「場所｜名前」を場所の行と話者名つき吹き出しに分け、段落ごとの吹き出し、話題と行き先（`→`）の選択肢、聞いた話題の「（済）」、旅の手帳の記録、依頼完了を出す。試遊はメモリ内の別セッションで、YarnやFoundPhoneの保存を起動しない。
+- NarrativeGen SDK `f5a5ef5`（Wave 3B: 4人以上近似探索・又聞き/嘘/聞き違い対応済み）をUnityへ固定参照。試遊および配布Player一覧（`AdventureReader` / `NarrativeGenPlayback`）は完了モデル（`blue-selvedge.json`）に加え Wave 3B 前提JSON（`StoryPremise`）の生成・再生にも対応し、SDKの画面フレーム（NarrativeGenの[SP-SCREEN-001](https://github.com/YuShimoji/NarrativeGen/blob/main/docs/specs/screen-frame.md)）を `NarrativeGenChatScreen` / `AdventureReader` へ描く。Studioの会話窓と同じく、話者「場所｜名前」を場所の行と話者名つき吹き出しに分け、段落ごとの吹き出し、話題と行き先（`→`）の選択肢、聞いた話題の「（済）」、旅の手帳の記録、依頼完了を出す。試遊はメモリ内の別セッションで、YarnやFoundPhoneの保存を起動しない。
 - 既存の基盤工程はSP-023/024の表示確認 → M1（A/B/C・Latent・Branch）→ M2（セーブの状態同値と章遷移）→ M3（alpha判定）。今回の分岐状態と保存の分離はM1/M2の改修に使う。詳細は[開発順序](project-context.md)。
 
 ## WritingPage の作品を追加する
@@ -19,7 +19,7 @@ WritingPage の読者表示で「HTMLとして保存」し、Unity の `Tools > 
 
 タイトルの「リンクと変数の見本」では、本文中の「三枚受け取る」を押すと受取記録が0枚から3枚に変わり、「枚数をゼロに戻す」が選べる。
 
-実行するゲームは [Assets/Resources/AdventureModels](../Assets/Resources/AdventureModels) に SDK 対応の JSON を置く。同梱例は[固定SDKと同じ版の「藍布の耳」](https://github.com/YuShimoji/NarrativeGen/blob/43dc3076990aff855927c82436c680b5c1d58a66/models/examples/blue-selvedge.json)。「七人目の渡し賃」は WritingPage の記録版を同梱。元ゲームの `perceptionPolicies` は固定 SDK の読込対象外。
+実行するゲームは [Assets/Resources/AdventureModels](../Assets/Resources/AdventureModels) に SDK 対応のモデルまたは前提 JSON を置く。同梱例は[固定SDK版の「藍布の耳」](https://github.com/YuShimoji/NarrativeGen/blob/main/models/examples/blue-selvedge.json)および仮検証用 Wave 3B 4人前提 `wave3b-sample-premise.json`（「七人目の渡し賃」は WritingPage の記録版を同梱）。元ゲームの `perceptionPolicies` は固定 SDK の読込対象外。
 
 ## NarrativeGenのチャット試遊
 
@@ -43,9 +43,9 @@ Editor のチャット試遊は 6 選択で結末まで進め、Studio の場所
 
 | 経路 | 現在の判断 | 残る確認 |
 |---|---|---|
-| Git | 既存のチャット試遊は `main`、読書・ゲームブック・モデル連携は `adventure-reader`。両方とも NarrativeGen SDK `43dc307` | 作者による表示の受入と main への取り込み |
-| Unity / C# | `adventure-reader` を Unity 6000.4.9f1で EditMode 91/91、PlayMode 15/15。タイトルから日記・分岐・変数連携・FoundPhoneのチャットとセーブを確認。1200×800と390×844で実画面・場面フェードを確認 | 作者による再現度の受入、モバイル実機、FoundPhone の M1/M2 全体 |
-| Windows x64 | 通常のBuild Settingsから作成した `Adventure.exe` を起動。作品一覧から「リンクと変数の見本」を開き、本文クリックで0枚→3枚→0枚を確認 | 他端末での動作と公開配布 |
+| Git | 既存のチャット試遊は `main`、読書・ゲームブック・モデル/前提連携・配布Player対応は `adventure-reader`。`adventure-reader` は NarrativeGen SDK `f5a5ef5` へ追従済み | 作者による表示の受入と main への取り込み |
+| Unity / C# | `adventure-reader` を Unity 6000.4.9f1で EditMode 92/92、PlayMode 16/16（`blue-selvedge` 6手＋手帳3件＋結末および `wave3b-sample-premise.json` 結末到達を含む）。タイトルから日記・分岐・変数連携・FoundPhoneのチャットとセーブを確認。1200×800と390×844で実画面・場面フェードを確認 | 作者による再現度の受入、モバイル実機、FoundPhone の M1/M2 全体 |
+| Windows x64 | 通常のBuild Settingsから作成した `Adventure.exe`（667,648 bytes、`f5a5ef5` 追従後ビルド成功・エラー0）を生成済み。作品一覧から「藍布の耳」「【仮検証】分銅の噂」「リンクと変数の見本」を選択可能 | 更新後 `Adventure.exe` の対話実機目視、他端末での動作、公開配布 |
 | Writer Cockpit | main navigationは14/14、bridge candidateは18/18 | candidateのExport操作とApply / Play / Last Actionの人間受入 |
 | 基礎回帰 | スロット書込・削除をテスト専用フォルダに隔離。既存セーブ EditMode 8件、通常チャット PlayMode 4件が通過 | 対象外の基礎テストと章遷移の状態同値 |
 | Sites static package | fixture validator、両分岐、responsive / accessibility smokeを確認済み | hosted本文はOwner sign-in後review待ち |

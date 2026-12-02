@@ -33,13 +33,13 @@
       }
     },
     "com.yushimoji.narrativegen": {
-      "version": "https://github.com/YuShimoji/NarrativeGen.git?path=/packages/sdk-unity#43dc3076990aff855927c82436c680b5c1d58a66",
+      "version": "https://github.com/YuShimoji/NarrativeGen.git?path=/packages/sdk-unity#f5a5ef53ad923fa64d11e5141959462a7f65ecad",
       "depth": 0,
       "source": "git",
       "dependencies": {
         "com.unity.nuget.newtonsoft-json": "3.2.1"
       },
-      "hash": "43dc3076990aff855927c82436c680b5c1d58a66"
+      "hash": "f5a5ef53ad923fa64d11e5141959462a7f65ecad"
     },
     "dev.yarnspinner.unity": {
       "version": "3.1.3",

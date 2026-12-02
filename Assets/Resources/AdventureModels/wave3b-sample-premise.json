@@ -1,0 +1,133 @@
+{
+  "title": "【仮検証】分銅の噂（4人・伝達力学）",
+  "entities": {
+    "item": {
+      "id": "item",
+      "name": "分銅",
+      "properties": {
+        "weight": {
+          "key": "weight",
+          "type": "number",
+          "defaultValue": 12
+        }
+      }
+    }
+  },
+  "characters": {
+    "p1": {
+      "id": "p1",
+      "name": "人物1",
+      "knowledgeProfiles": [
+        {
+          "domain": "craft",
+          "accuracy": 0.9,
+          "tolerance": 0.05
+        }
+      ]
+    },
+    "p2": {
+      "id": "p2",
+      "name": "人物2",
+      "knowledgeProfiles": [
+        {
+          "domain": "craft",
+          "accuracy": 0.75,
+          "tolerance": 0.17
+        }
+      ]
+    },
+    "p3": {
+      "id": "p3",
+      "name": "人物3",
+      "knowledgeProfiles": [
+        {
+          "domain": "craft",
+          "accuracy": 0.6,
+          "tolerance": 0.29
+        }
+      ]
+    },
+    "p4": {
+      "id": "p4",
+      "name": "人物4",
+      "knowledgeProfiles": [
+        {
+          "domain": "craft",
+          "accuracy": 0.45,
+          "tolerance": 0.41
+        }
+      ]
+    }
+  },
+  "beliefs": [
+    {
+      "character": "p1",
+      "entity": "item",
+      "domain": "craft",
+      "expectations": {
+        "weight": 10
+      }
+    },
+    {
+      "character": "p2",
+      "entity": "item",
+      "domain": "craft",
+      "expectations": {
+        "weight": 12
+      }
+    },
+    {
+      "character": "p3",
+      "entity": "item",
+      "domain": "craft",
+      "expectations": {
+        "weight": 10
+      }
+    },
+    {
+      "character": "p4",
+      "entity": "item",
+      "domain": "craft",
+      "expectations": {
+        "weight": 12
+      }
+    }
+  ],
+  "scene": {
+    "present": [
+      "p1",
+      "p2",
+      "p3",
+      "p4"
+    ],
+    "focus": "item"
+  },
+  "intent": {
+    "include": [
+      "lied",
+      "misheard"
+    ]
+  },
+  "communication": {
+    "hearsay": {
+      "enabled": true,
+      "decay": 0.5,
+      "maxHops": 2
+    },
+    "lies": {
+      "enabled": true,
+      "defaultMode": "conceal",
+      "defaultTendency": 0.4
+    },
+    "mishearing": {
+      "enabled": true,
+      "rate": 0.6,
+      "shiftFactor": 0.3
+    }
+  },
+  "wording": {
+    "propertyNames": {
+      "weight": "重さ"
+    }
+  }
+}

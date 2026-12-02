@@ -1,6 +1,6 @@
 # Runtime State
 
-最終更新: 2026-11-27
+最終更新: 2026-12-03
 
 このファイルは共有可能な環境・検証条件だけを保持する。現在の作業判断は `docs/HANDOFF.md`、履歴はGit、監修判断は`docs/SUPERVISOR_REPORT.md`を参照する。
 
@@ -12,10 +12,10 @@
 | C# / scripting | Unity project defaults |
 | Yarn Spinner | 3.1.3 |
 | 改修前の基準 | `main@4c09dcd` |
-| NarrativeGen Unity SDK | `com.yushimoji.narrativegen@43dc307`（Git revision固定。画面フレーム `ScreenFrameBuilder` を含む） |
+| NarrativeGen Unity SDK | `com.yushimoji.narrativegen@f5a5ef5`（Git revision固定。`ScreenFrameBuilder` + Wave 3B `PremiseStoryGenerator` 4人近似探索・伝達力学を含む） |
 | 制作入口 | WritingPage の読者HTMLは `Tools > Adventure > Prepare WritingPage HTML...`、Yarn は `Tools > FoundPhone > Writer Cockpit` |
 | 実行シーン | `TitleScene` に作品一覧・読書・聞き込み、`ContentAuthoring` / `DebugChatScene` に FoundPhone 本編 |
-| Windows x64 | 標準の3シーンでビルド成功（エラー0）。960×720のWindows Playerで本文リンクをクリックし、受取記録の0→3→0を確認 |
+| Windows x64 | `f5a5ef5` 追従後に標準の3シーンで `Builds\Windows\Adventure.exe` ビルド成功（エラー0）。旧版960×720 Playerでリンク動作は確認済み |
 | Bridge candidate | `origin/codex/sites-authoring-bridge-v1@e059e4b`、main未統合 |
 | Sites static input | `sites/foundphone-demo/` |
 | Sites access | Version 1 deployed、Owner-only / custom user 1 / group 0 |
@@ -41,7 +41,8 @@
 
 ## 読書・ゲームブック・セーブの検証
 
-- Unity 6000.4.9f1、`adventure-reader`。EditMode 91/91、PlayMode 15/15。日記・聞き込み4作14章6図版、ゲームブックの見出しリンクと復帰、日本語の変数表示と SDK 選択、固定経路6手の「藍布の耳」、従来のYarn・セーブを確認。1200×800 と 390×844 の実画面で段組・縦積みと場面アニメーションを確認。
+- 2026-12-03 NarrativeGen SDK `f5a5ef5` 追従（Wave 3C-1、`adventure-reader`）: Unity 6000.4.9f1 で EditMode 92/92、PlayMode 16/16（`TitleScene` 上の `AdventureReader` で `blue-selvedge.json` 6手・場所・話者・手帳3件・依頼完了、および仮検証 `wave3b-sample-premise.json` 4人 bounded 前提の結末到達を確認）、Windows x64 Player（`Builds\Windows\Adventure.exe`）ビルド成功（エラー0）。
+- Unity 6000.4.9f1、`adventure-reader` 初期記録。EditMode 91/91、PlayMode 15/15。日記・聞き込み4作14章6図版、ゲームブックの見出しリンクと復帰、日本語の変数表示と SDK 選択、固定経路6手の「藍布の耳」、従来のYarn・セーブを確認。1200×800 と 390×844 の実画面で段組・縦積みと場面アニメーションを確認。
 
 - SDK `43dc307` のチャット試遊は、フレームの各行をチャット履歴と照合。2026-11-27に「藍布の耳」の6選択をEditor実画面でも確認（`79a6882`）。NarrativeGen側ではC#とTSの4経路のフレームが一致（.NET 44/44）。
 - 2026-11-26、SDKの.NET試験38/38。Studioの現行3作の各1経路が終端に到達し、「藍布の耳」の属性条件と「潮待ちの石段」の時刻条件を通過。Unity PlayModeは7/7。「六目の分銅」の話者名と本文を照合し、`look_baker` → `tell_baker_clerk` → `look_clerk` → `verify_baker` で結末に到達。試遊はセーブファイルを作らず、同じ実行で既存6件も通過。

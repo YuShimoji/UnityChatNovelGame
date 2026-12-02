@@ -2,6 +2,7 @@ using System.Linq;
 using NarrativeGen;
 using NUnit.Framework;
 using ProjectFoundPhone.Core;
+using UnityEngine;
 using Kind = ProjectFoundPhone.Core.NarrativeGenChatScreen.LineKind;
 
 namespace ProjectFoundPhone.Tests
@@ -71,6 +72,31 @@ namespace ProjectFoundPhone.Tests
             var opening = screen.Current;
             var end = NarrativeGenChatScreen.Lines(screen.Choose("go_end"), opening);
             Assert.That(end.Select(l => l.Text), Is.EqualTo(new[] { "Finish", "Ending", NarrativeGenChatScreen.EndMessage }));
+        }
+
+        [Test]
+        public void PremiseJsonWithWave3BCommunicationLoadsAndPlaysThroughScreenFrame()
+        {
+            var premiseAsset = Resources.Load<TextAsset>("AdventureModels/wave3b-sample-premise");
+            Assert.That(premiseAsset, Is.Not.Null);
+            var premise = PremiseStoryGenerator.FromJson(premiseAsset.text);
+            var generated = PremiseStoryGenerator.GenerateStory(premise);
+            Assert.That(generated.Derivation.SearchMode, Is.EqualTo("bounded"));
+
+            var model = NarrativeGenAdventurePage.LoadModelOrPremise(premiseAsset.text);
+            var screen = new ScreenFrameBuilder(model);
+            var previous = (ScreenFrame)null;
+            foreach (var step in generated.Derivation.MainLine)
+            {
+                var lines = NarrativeGenChatScreen.Lines(screen.Current, previous);
+                Assert.That(lines, Is.Not.Empty);
+                string choiceId = step.Action.Key.Replace(':', '_').Replace('>', '_');
+                previous = screen.Current;
+                screen.Choose(choiceId);
+            }
+            Assert.That(screen.Current.Ending, Is.True);
+            var finalLines = NarrativeGenChatScreen.Lines(screen.Current, previous);
+            Assert.That(finalLines.Any(l => l.Text == NarrativeGenChatScreen.EndMessage), Is.True);
         }
     }
 }

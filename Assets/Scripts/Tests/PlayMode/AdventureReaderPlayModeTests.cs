@@ -2,6 +2,7 @@ using System.Collections;
 using System.Linq;
 using NarrativeGen;
 using NUnit.Framework;
+using ProjectFoundPhone.Core;
 using ProjectFoundPhone.Data;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -87,11 +88,48 @@ namespace ProjectFoundPhone.Tests
                 yield return null;
                 var lines = root.Query<Label>().ToList().Select(label => label.userData as string ?? label.text).ToList();
                 CollectionAssert.IsSubsetOf(reference.Current.ParagraphTexts.ToArray(), lines);
+                if (!string.IsNullOrEmpty(reference.Current.Place)) CollectionAssert.Contains(lines, reference.Current.Place);
+                if (!string.IsNullOrEmpty(reference.Current.Speaker)) CollectionAssert.Contains(lines, reference.Current.Speaker);
             }
             Assert.That(reference.Current.Ending, Is.True);
+            Assert.That(reference.Current.Notes.Count, Is.EqualTo(3));
             Assert.That(root.Query<Button>(className: "action").ToList(), Is.Empty);
             Assert.That(root.Q<Foldout>().text, Is.EqualTo("旅の手帳"));
             Assert.That(root.Query<Label>().ToList().Any(label => label.text == "依頼完了"), Is.True);
+        }
+
+        [UnityTest]
+        public IEnumerator PlaysWave3BPremiseFromTheLibraryToItsEnding()
+        {
+            yield return SceneManager.LoadSceneAsync("TitleScene");
+            yield return null;
+            var root = Object.FindAnyObjectByType<UIDocument>().rootVisualElement;
+            var premiseAsset = Resources.Load<TextAsset>("AdventureModels/wave3b-sample-premise");
+            Assert.That(premiseAsset, Is.Not.Null);
+            var generated = PremiseStoryGenerator.GenerateStory(PremiseStoryGenerator.FromJson(premiseAsset.text));
+            Assert.That(generated.Derivation.SearchMode, Is.EqualTo("bounded"));
+            string title = NarrativeGenAdventurePage.ExtractTitle(premiseAsset.text, premiseAsset.name);
+            Submit(root.Query<Button>().ToList().Last(button => button.text == title));
+
+            var reference = new ScreenFrameBuilder(generated.Model);
+            foreach (var step in generated.Derivation.MainLine)
+            {
+                var frame = reference.Current;
+                var choices = frame.AllChoices.ToList();
+                string choiceId = step.Action.Key.Replace(':', '_').Replace('>', '_');
+                int index = choices.FindIndex(choice => choice.Id == choiceId);
+                Assert.That(index, Is.GreaterThanOrEqualTo(0), frame.NodeId + " -> " + choiceId);
+                var buttons = root.Query<Button>(className: "action").ToList();
+                Assert.That(buttons.Count, Is.EqualTo(choices.Count));
+                Submit(buttons[index]);
+                reference.Choose(choiceId);
+                yield return null;
+                var lines = root.Query<Label>().ToList().Select(label => label.userData as string ?? label.text).ToList();
+                CollectionAssert.IsSubsetOf(reference.Current.ParagraphTexts.ToArray(), lines);
+            }
+            Assert.That(reference.Current.Ending, Is.True);
+            Assert.That(root.Query<Button>(className: "action").ToList(), Is.Empty);
+            Assert.That(root.Query<Label>().ToList().Any(label => label.text == "再生終了"), Is.True);
         }
 
         [UnityTest]

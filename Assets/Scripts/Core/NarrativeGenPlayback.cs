@@ -28,7 +28,7 @@ namespace ProjectFoundPhone.Core
             _ = new ScreenFrameBuilder(LoadModel(file)).Current;
         }
 
-        private static NarrativeModel LoadModel(string file) => Engine.LoadModel(File.ReadAllText(file));
+        private static NarrativeModel LoadModel(string file) => NarrativeGenAdventurePage.LoadModelOrPremise(File.ReadAllText(file));
 
         public IEnumerator Play()
         {

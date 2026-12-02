@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using NarrativeGen;
-using Newtonsoft.Json.Linq;
 using ProjectFoundPhone.Core;
 using ProjectFoundPhone.Data;
 using UnityEngine;
@@ -80,7 +79,7 @@ namespace ProjectFoundPhone.UI
             if (model == null) throw new ArgumentNullException(nameof(model));
             try
             {
-                this.model = Engine.LoadModel(model.text);
+                this.model = NarrativeGenAdventurePage.LoadModelOrPremise(model.text);
                 var session = new ScreenFrameBuilder(this.model, layout);
                 gameTitle = ModelTitle(model);
                 game = session;
@@ -93,11 +92,8 @@ namespace ProjectFoundPhone.UI
             catch (Exception error) { ShowError(error); }
         }
 
-        private static string ModelTitle(TextAsset asset)
-        {
-            try { return (string)JObject.Parse(asset.text)["variables"]?["依頼名"] ?? asset.name; }
-            catch (Newtonsoft.Json.JsonException) { return asset.name; }
-        }
+        private static string ModelTitle(TextAsset asset) =>
+            NarrativeGenAdventurePage.ExtractTitle(asset.text, asset.name);
 
         private void BeginScreen()
         {
