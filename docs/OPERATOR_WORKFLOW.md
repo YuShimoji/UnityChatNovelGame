@@ -70,4 +70,4 @@ WritingPage の読者表示で「HTMLとして保存」し、Unity の `Tools > 
 2. `Tools > FoundPhone > Play NarrativeGen JSON...` で、NarrativeGenの [`models/examples/blue-selvedge.json`（藍布の耳）](https://github.com/YuShimoji/NarrativeGen/blob/main/models/examples/blue-selvedge.json) を選ぶ。
 3. [固定の選択経路・期待フレーム](https://github.com/YuShimoji/NarrativeGen/blob/main/packages/tests/NarrativeGen.Tests/ScreenFrames/blue-selvedge.json) の順に、Gameビューのチャットで結末まで進める。Studioと場所・話者・段落・話題と行き先・旅の手帳・結末を照合する。終了時はPlay Modeを止める。Play Mode開始シーン設定は元に戻る。
 
-Editor のチャット試遊は 6 選択で結末まで進め、Studio の場所・話者・段落・話題・手帳3件・依頼完了と照合済み（`79a6882`）。タイトルから開く新しい聞き込み画面にも同じ選択経路を使う。[3プロジェクトの申し送り](https://github.com/YuShimoji/NarrativeGen/blob/main/HANDOVER.md#unitychatnovelgamewritingpageとの接続)。
+Editor のチャット試遊は 6 選択で結末まで進め、Studio の場所・話者・段落・話題・手帳3件・依頼完了と照合済み（`79a6882`）。タイトルから開く新しい聞き込み画面にも同じ選択経路を使う。[3プロジェクトの申し送り](https://github.com/YuShimoji/NarrativeGen/blob/main/docs/OPERATOR_WORKFLOW.md#unitychatnovelgamewritingpageとの接続)。
