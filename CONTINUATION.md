@@ -39,5 +39,5 @@ WritingPage の作品と NarrativeGen の物語を一つの Unity アドベン�
 
 - 実装commit: `9da5f2c`（SDK `f5a5ef5` 追従と Wave 3B 前提の再生）。HEAD はこの文書を追加したcommit。
 - テスト: EditMode 92/92、PlayMode 16/16、Windows x64 Player ビルド成功（2026-12-03）。この文書の追加ではテストを再実行していない。
-- 上流: `adventure-reader` を `origin/adventure-reader` へpush後、`git rev-list --left-right --count HEAD...@{u}` が `0 0`。
+- 上流: GitHub 上でこのリポジトリが公開（PUBLIC）設定のため、共通の Git 規則に従い未push。本人が公開設定の扱いを決めるまで `@{u}` より先行する。
 - 作業ツリー: `Assets/Font/NotoSansJP-Regular SDF.asset` の他担当の未コミット変更を保持（このcommitに含めない）。
