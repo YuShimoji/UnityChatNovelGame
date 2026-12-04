@@ -337,4 +337,4 @@ public class SubthreadData
 
 ## 関連ドキュメント
 - ENGINE_FEATURE_INVENTORY.md: エンジン機能リファレンス
-- HANDOFF.md: 開発状態の入口
+- CONTINUATION.md: 開発状態の入口

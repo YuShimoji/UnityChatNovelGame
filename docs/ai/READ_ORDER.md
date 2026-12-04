@@ -5,7 +5,7 @@
 ## 通常再開
 
 1. `docs/REPO_LOCAL_RULES.md` — 日常の実行・停止条件
-2. `docs/HANDOFF.md` — 唯一のライブ現在地
+2. `CONTINUATION.md` — 唯一のライブ現在地
 3. 今回の active artifact に直接関係する正本
 
 通常は最大 4 文書まで。根拠不足がある場合だけ追加する。
@@ -16,11 +16,11 @@
 |---|---|
 | ベンダー中立の原則 | `docs/ai/CORE_RULESET.md` |
 | 承認、方向確認、停止条件 | `docs/ai/DECISION_GATES.md` |
-| 状態語彙と handoff 責務 | `docs/ai/STATUS_AND_HANDOFF.md` |
+| 状態語彙と handoff 責務 | `docs/ai/STATUS_SEMANTICS.md` |
 | Work Packet と実行フェーズ | `docs/ai/WORKFLOWS_AND_PHASES.md` |
 | 監修 AI から渡す Prompt | `docs/ai/PARALLEL_LANE_PROMPTS.md` |
 | 長期軸とロードマップ | `docs/project-context.md` |
-| 環境・検証条件 | `docs/runtime-state.md` |
+| 環境・検証条件 | `docs/environment.md` |
 | 非交渉条件 | `docs/INVARIANTS.md` |
 | 継続要求 | `docs/USER_REQUEST_LEDGER.md` |
 | 人間の制作工程 | `docs/OPERATOR_WORKFLOW.md` |

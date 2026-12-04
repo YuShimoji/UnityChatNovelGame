@@ -8,7 +8,7 @@
 - ファイル名や細かな手順ではなく、成果、境界、受入条件を固定する。
 - 開発側に実装方法の裁量を残す。
 - 先に決める必要がある主観的方向は最大 1 件にまとめる。なければ「なし」とする。
-- 軽微な報告で停止させず、関連修正、狭い検証、`HANDOFF` 更新までを明示的に含める。
+- 軽微な報告で停止させず、関連修正、狭い検証、`CONTINUATION.md` 更新までを明示的に含める。
 - UI、テスト、docs を別 Packet に切り出すのは、それ自体が独立した成果状態を持つ場合だけにする。
 
 ## 貼り付け用テンプレート
@@ -21,7 +21,7 @@
 現在の bottleneck と、それを示す確認済み根拠を記述する。
 
 【正本】
-docs/REPO_LOCAL_RULES.md と docs/HANDOFF.md。
+docs/REPO_LOCAL_RULES.md と CONTINUATION.md。
 今回の実作業に直接必要な追加正本だけを列挙する。docs/archive/ は読まない。
 
 【固定済み】
@@ -43,7 +43,7 @@ docs/REPO_LOCAL_RULES.md と docs/HANDOFF.md。
 - 自動化できない場合だけ、バッチ終端の目視項目
 
 【自走範囲】
-実装 → 必要な関連修正 → 局所検証 → git diff/status確認 → HANDOFFのライブ現在地更新まで継続する。
+実装 → 必要な関連修正 → 局所検証 → git diff/status確認 → CONTINUATION.md のライブ現在地更新まで継続する。
 軽微な警告、通常の実装判断、可逆な仮定では停止しない。仮定は完了報告に残す。
 
 【停止条件】
@@ -69,4 +69,4 @@ docs/REPO_LOCAL_RULES.md の Execution Default に従う。
 
 ## 並行化
 
-並行エージェントは、競合しない調査、検証、比較案作成へ使う。主実装と `HANDOFF` 更新の owner は 1 つにする。同じ大きな `.cs`、scene、asset を複数 Packet で同時編集しない。
+並行エージェントは、競合しない調査、検証、比較案作成へ使う。主実装と `CONTINUATION.md` 更新の owner は 1 つにする。同じ大きな `.cs`、scene、asset を複数 Packet で同時編集しない。

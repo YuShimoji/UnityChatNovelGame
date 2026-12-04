@@ -1,4 +1,4 @@
-# STATUS_AND_HANDOFF.md
+# STATUS_SEMANTICS.md
 Ruleset-Version: v19
 Status: canonical
 
@@ -33,7 +33,7 @@ Each major candidate should make the decision possible rather than merely accumu
 
 ## One live handoff
 
-`docs/HANDOFF.md` is the sole live current-position page. Update it by replacing stale state, not by appending another historical snapshot. Git history owns history.
+The root `CONTINUATION.md` is the sole live current-position page (its headings and limits follow the shared state-document rule). Update it by replacing stale state, not by appending another historical snapshot. Git history owns history.
 
 A closeout keeps only what another session needs to act:
 
@@ -44,7 +44,7 @@ A closeout keeps only what another session needs to act:
 - 2–4 next entry points that solve different bottlenecks
 - explicit do-not-touch boundaries when relevant
 
-`docs/runtime-state.md` owns shareable environment and validation facts. `docs/project-context.md` owns durable direction and roadmap. Neither duplicates the live handoff.
+`docs/environment.md` owns shareable environment and validation facts. `docs/project-context.md` owns durable direction and roadmap. Neither duplicates the live handoff.
 
 ## Trust and uncertainty
 

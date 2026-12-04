@@ -98,9 +98,9 @@ function Get-Category([string]$repoPath) {
 
     if ($repoPath -in @(
         "docs/REPO_LOCAL_RULES.md",
-        "docs/HANDOFF.md",
+        "CONTINUATION.md",
         "docs/SUPERVISOR_REPORT.md",
-        "docs/runtime-state.md",
+        "docs/environment.md",
         "docs/project-context.md",
         "docs/INVARIANTS.md",
         "docs/USER_REQUEST_LEDGER.md",

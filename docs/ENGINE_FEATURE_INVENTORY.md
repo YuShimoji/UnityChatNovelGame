@@ -5,7 +5,7 @@
 ## 1. まず見る順番
 
 1. `docs/project-context.md`（今の優先軸）
-2. `docs/HANDOFF.md`（再開手順）
+2. `CONTINUATION.md`（再開手順）
 3. `docs/spec-index.json`（仕様状態）
 
 ## 2. 機能カテゴリ

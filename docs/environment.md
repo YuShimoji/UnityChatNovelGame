@@ -1,8 +1,8 @@
-# Runtime State
+# Environment
 
 最終更新: 2026-12-03
 
-このファイルは共有可能な環境・検証条件だけを保持する。現在の作業判断は `docs/HANDOFF.md`、履歴はGit、監修判断は`docs/SUPERVISOR_REPORT.md`を参照する。
+このファイルは共有可能な環境・検証条件だけを保持する。現在地・判断待ち・次の一手はルート直下の `CONTINUATION.md`、履歴はGit、監修判断は`docs/SUPERVISOR_REPORT.md`を参照する。
 
 ## 実行基準
 
@@ -71,3 +71,34 @@
 - `.mkdocs-view/`, `.mkdocs-site/`, `Library/`, `Logs/`, `Temp/`はignored local output。
 - 検証ログ、test XML、generated preview JSON、package cacheは再現補助であり、秘密情報を含めず、必要な結果だけを正本へ転記する。
 - Sitesのcredential、token、Owner識別子、期限付きURLは保存しない。
+
+## 取り込んだ能力
+
+| 領域 | 最新状態 | workflow / decision への効果 |
+|---|---|---|
+| Writer Cockpit | 74 Node検索、source path / line、diagnostic drilldown、External Script Editorへのfail-closed jump | Yarnのエラー箇所から修正対象へ戻る導線を一画面に集約 |
+| Validator | runtime command handlerとCharacterProfileをregistry化。active Yarnは`errors=0 / warnings=0 / info=3` | 既知command / characterの偽陽性を除き、作者が実診断へ集中できる |
+| Sites authoring bridge | review branch `origin/codex/sites-authoring-bridge-v1@e059e4b`で、選択NodeからPackage v1をexportし、fixture/generated previewを切り替える候補を実装 | Yarn→portable static previewをmain統合前に比較できる |
+| Bridge検証 | Unity compile、対象Editor 18/18、Writer Cockpit直通表示、fixture/generatedのHTTP・browser accessを確認済み | candidateの技術的到達性と人間の作者UX判断を分離 |
+| Sites demo | tracked static fixtureとvalidator、Owner-only Version 1 deploymentを維持 | direct Unity Web blockerと分離して軽量UXをprivate reviewできる |
+
+## 開発可能性
+
+| 経路 | 現在の判断 | 残る確認 |
+|---|---|---|
+| Git | 既存のチャット試遊は `main`、読書・ゲームブック・モデル/前提連携・配布Player対応は `adventure-reader`。`adventure-reader` は NarrativeGen SDK `f5a5ef5` へ追従済み | 作者による表示の受入と main への取り込み |
+| Unity / C# | `adventure-reader` を Unity 6000.4.9f1で EditMode 92/92、PlayMode 16/16（`blue-selvedge` 6手＋手帳3件＋結末および `wave3b-sample-premise.json` 結末到達を含む）。タイトルから日記・分岐・変数連携・FoundPhoneのチャットとセーブを確認。1200×800と390×844で実画面・場面フェードを確認 | 作者による再現度の受入、モバイル実機、FoundPhone の M1/M2 全体 |
+| Windows x64 | 通常のBuild Settingsから作成した `Adventure.exe`（667,648 bytes、`f5a5ef5` 追従後ビルド成功・エラー0）を生成済み。作品一覧から「藍布の耳」「【仮検証】分銅の噂」「リンクと変数の見本」を選択可能 | 更新後 `Adventure.exe` の対話実機目視、他端末での動作、公開配布 |
+| Writer Cockpit | main navigationは14/14、bridge candidateは18/18 | candidateのExport操作とApply / Play / Last Actionの人間受入 |
+| 基礎回帰 | スロット書込・削除をテスト専用フォルダに隔離。既存セーブ EditMode 8件、通常チャット PlayMode 4件が通過 | 対象外の基礎テストと章遷移の状態同値 |
+| Sites static package | fixture validator、両分岐、responsive / accessibility smokeを確認済み | hosted本文はOwner sign-in後review待ち |
+| Docs | 開始差分で削除参照0、`git diff --check`、MkDocs strict build pass | 最新事実統合後の再実行 |
+
+## 残る不確実性
+
+- bridge candidateはreview-readyだがmain未統合。人間の作者UX受入とmain統合判断は別ゲートであり、このスライスでは代行しない。
+- External Script Editorが設定された人間環境で、Nodeとdiagnosticの実file / line jumpは未受入。
+- Writer CockpitのApply / Play / Last ActionとExport操作の人間受入は未完了。
+- FoundPhone の全型スレッド・章遷移の実機確認、全作品共通の途中再開は残る。
+- SitesはOwner-onlyのまま。hosted本文、network、両分岐、keyboard、320–430pxはOwner sign-in後の判定が必要。public/shared accessとcustom domainは未承認。
+- direct Unity WebはWeb Build Support、有効なpublic gameplay scene、TitleSceneからの公開導線が揃うまでblocked。

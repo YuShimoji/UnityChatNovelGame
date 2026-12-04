@@ -11,12 +11,12 @@
 
 ## 概観の入口
 
-- ライブ現在地と次の入口: `docs/HANDOFF.md`
+- ライブ現在地と次の入口: `CONTINUATION.md`
 - 安定した全体像: `docs/PROJECT_OVERVIEW.md`
 - 長期の開発軸: `docs/project-context.md`
 - スクリーンショット配置: `docs/VISUAL_PROGRESS_INDEX.md`
 
-Dashboard、Turn Plan、Project Cockpit に状態を複製する旧方式は 2026-07-10 に廃止した。現在地は `HANDOFF.md` だけを更新する。
+Dashboard、Turn Plan、Project Cockpit に状態を複製する旧方式は 2026-07-10 に廃止した。現在地は `CONTINUATION.md` だけを更新する。
 
 ## 分類方針
 

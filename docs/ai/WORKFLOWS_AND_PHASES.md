@@ -7,10 +7,10 @@ Status: canonical
 通常は次の 3 段だけで開始する。
 
 1. `docs/REPO_LOCAL_RULES.md`
-2. `docs/HANDOFF.md`
+2. `CONTINUATION.md`
 3. 今回の active artifact に直接関係する正本
 
-`docs/runtime-state.md` は環境・検証条件が必要なとき、`docs/project-context.md` は長期方向を変えるときにだけ読む。全正本の全文読了を開始条件にしない。`docs/ai/READ_ORDER.md` は正本の所在を探す索引であり、毎回の必読リストではない。
+`docs/environment.md` は環境・検証条件が必要なとき、`docs/project-context.md` は長期方向を変えるときにだけ読む。全正本の全文読了を開始条件にしない。`docs/ai/READ_ORDER.md` は正本の所在を探す索引であり、毎回の必読リストではない。
 
 ## 監修 AI から開発 AI へ渡す単位
 
@@ -32,7 +32,7 @@ Work Packet が持つ情報は次に限定する。
 
 ### ORIENT
 
-- `HANDOFF` と該当正本から active artifact、bottleneck、完了判定を回復する。
+- `CONTINUATION.md` と該当正本から active artifact、bottleneck、完了判定を回復する。
 - 既知文脈をユーザーへ聞き直さない。
 - 実装依頼が明示されていれば、可逆な範囲は承認済みとして次へ進む。
 
@@ -64,8 +64,8 @@ Work Packet が持つ情報は次に限定する。
 別の Audit Prompt を待たず、同じ Work Packet の中で閉じる。
 
 - `git status` と relevant diff を確認する。
-- `HANDOFF.md` のライブ現在地を置換する。
-- 環境・検証条件が変わった場合だけ `runtime-state.md` を更新する。
+- `CONTINUATION.md` のライブ現在地を置換する。
+- 環境・検証条件が変わった場合だけ `environment.md` を更新する。
 - 長期方向が変わった場合だけ `project-context.md`、機能判断が変わった場合だけ `FEATURE_REGISTRY.md` / `DECISION_LOG.md` を更新する。
 - 画面証拠、実装監査、UI issue など固有の事実が変わった場合は、その owner document / evidence index も同じ CLOSE で更新する。
 - 完了報告は成果を先に述べ、検証、残る不確実性、異なる bottleneck を解く 2–4 個の次入口を示す。

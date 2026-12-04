@@ -10,8 +10,8 @@
 - 環境: Unity 6000.4.9f1 / C# / Yarn Spinner 3.1.3 / DOTween
 - 統合先は `main`。実装と表示比較は作業ブランチで検証する。
 - 現フェーズ: プロトタイプ → α移行中
-- ライブ現在地と直近の検証: `docs/HANDOFF.md`
-- 共有可能な環境条件: `docs/runtime-state.md`
+- ライブ現在地と直近の検証: `CONTINUATION.md`
+- 共有可能な環境条件: `docs/environment.md`
 - AI の役割: Yarn 執筆ではなく制作ツール・パイプライン・検証導線の整備。比較案や低コスト試作は提案できるが、物語と最終的な美意識はユーザーが所有する
 
 ### 安定した運用方針
@@ -76,7 +76,7 @@
 ## 推奨プランの読み方と手動意思決定（解説）
 
 - **進行の意味**
-  - **ライブスライスと次入口**: `docs/HANDOFF.md` だけが所有する
+  - **ライブスライスと次入口**: `CONTINUATION.md` だけが所有する
   - **SUBSEQUENT**: **通過ゲート（スキップ不可）**。エンジン能力レビュー + Ch1 フルコンテンツ執筆の解放判定。M1+M2 完了が発動条件
   - **LATER**: Ch1 フルコンテンツ前進 + P1 段階実装 (SUBSEQUENT 通過後)
 - **進行順序**: ライブスライスを進め、M1 + M2 完了後に SUBSEQUENT を通過してから LATER へ進む。エンジン能力の確認なしにフルコンテンツ執筆へ進まない
@@ -165,7 +165,7 @@
 | 静的バリデーション | 自動 | YarnContentValidator (Editor) | done |
 | SO自動生成 | 自動 | YarnSOGenerator + Content Pipeline (Topic/Character/Channel 同期) | **done** |
 | Unity再生確認 | 手動 | ContentAuthoring シーン | done |
-| E2E自動検証 | 自動 | 作品一覧・読書・ゲームブック・NarrativeGen・通常チャットの回帰は[検証条件](runtime-state.md)。FoundPhone の全章網羅は ETK 拡張で継続 | **partial（EN-012）** |
+| E2E自動検証 | 自動 | 作品一覧・読書・ゲームブック・NarrativeGen・通常チャットの回帰は[検証条件](environment.md)。FoundPhone の全章網羅は ETK 拡張で継続 | **partial（EN-012）** |
 | 調整 | 手動 | Unity Inspector + Yarn編集 | done |
 | ビルド | 自動 | Unity Build Pipeline (モバイル) | 未設定 |
 | 配布 | 手動 | App Store / Google Play | 未設定 |

@@ -8,9 +8,9 @@ UnityChatNovelGame の通常再開で読む短い front-door。ここには毎�
 
 1. `AGENTS.md`
 2. `docs/REPO_LOCAL_RULES.md`
-3. `docs/HANDOFF.md`
+3. `CONTINUATION.md`
 
-4 点目以降は、active artifact の正本か、今の作業を進める根拠が不足している場合だけ。環境・検証条件は `docs/runtime-state.md`、正本の所在が不明な場合は `docs/ai/READ_ORDER.md` を索引に使う。読む範囲は該当節・該当 ID・該当 artifact に限定し、全文読了を progress にしない。
+4 点目以降は、active artifact の正本か、今の作業を進める根拠が不足している場合だけ。環境・検証条件は `docs/environment.md`、正本の所在が不明な場合は `docs/ai/READ_ORDER.md` を索引に使う。読む範囲は該当節・該当 ID・該当 artifact に限定し、全文読了を progress にしない。
 
 ## Core Rules
 
@@ -19,7 +19,7 @@ UnityChatNovelGame の通常再開で読む短い front-door。ここには毎�
 - Stay inside this repo unless the user explicitly names a cross-project scope. If cross-project scope is explicit, touch only that scope.
 - Use `rg` / glob-style search before opening code, and do not read entire `.cs` files just to locate symbols.
 - Do not read `docs/archive/` unless explicitly asked.
-- Keep task-specific scars out of this file. Put lane-specific constraints in the relevant spec, registry, handoff artifact, or `runtime-state`.
+- Keep task-specific scars out of this file. Put lane-specific constraints in the relevant spec, registry, handoff artifact, or `environment.md`.
 
 ## Execution Default
 
@@ -56,3 +56,11 @@ UnityChatNovelGame の通常再開で読む短い front-door。ここには毎�
 Reports should make the work usable without forcing the user to open files. State what changed, why it matters, what remains uncertain, and what the next concrete move is.
 
 When listing residual work or options, give each item enough context to choose: purpose, effect, prerequisite, current state, and next move. Avoid fixed English closeout labels unless the user explicitly asks for them.
+
+## 触らない範囲
+
+- bridge candidateのmain統合、PR、releaseを人間受入と同一視しない
+- `Packages/manifest.json` / `packages-lock.json`の削除・手動再生成を復旧の第一手にしない
+- ユーザー承認前のUnity module / Localization依存追加、public/shared Sites access、custom domain
+- Yarn本編の代筆、未承認のB型Wiki / C型リッチカード実装
+- UI問題の1件ずつの即時修正。`docs/UI_ISSUES.md`に集約してバッチ化する

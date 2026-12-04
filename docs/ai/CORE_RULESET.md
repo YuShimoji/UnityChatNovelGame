@@ -56,8 +56,8 @@ Manual verification and test execution are not proofs of progress. They are cost
 - If multiple micro-edits accumulate in a block, propose one batched verification at the block's terminus — never per edit.
 
 ## Canonical doc roles
-- `HANDOFF.md`: the sole live current position and next entry points
-- `runtime-state.md`: shareable environment and validation facts, not a session diary
+- `CONTINUATION.md`: the sole live current position and next entry points
+- `environment.md`: shareable environment and validation facts, not a session diary
 - `project-context.md`: durable product direction and roadmap, not live status
 - `INVARIANTS.md`: non-negotiables, UX/algorithm invariants, role boundaries, prohibited shortcuts
 - `USER_REQUEST_LEDGER.md`: durable requests, backlog deltas, unresolved user corrections

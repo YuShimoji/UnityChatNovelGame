@@ -36,9 +36,9 @@ nav:
       - Wiki Sidebar: docs/wiki/_sidebar.md
   - Runtime State:
       - Repo Local Rules: docs/REPO_LOCAL_RULES.md
-      - Handoff: docs/HANDOFF.md
+      - Continuation: CONTINUATION.md
       - Supervisor Report: docs/SUPERVISOR_REPORT.md
-      - Runtime State: docs/runtime-state.md
+      - Environment: docs/environment.md
       - Project Context: docs/project-context.md
       - Invariants: docs/INVARIANTS.md
       - User Request Ledger: docs/USER_REQUEST_LEDGER.md
@@ -89,7 +89,7 @@ nav:
           - Read Order: docs/ai/READ_ORDER.md
           - Core Ruleset: docs/ai/CORE_RULESET.md
           - Decision Gates: docs/ai/DECISION_GATES.md
-          - Status and Handoff: docs/ai/STATUS_AND_HANDOFF.md
+          - Status Semantics: docs/ai/STATUS_SEMANTICS.md
           - Workflows and Phases: docs/ai/WORKFLOWS_AND_PHASES.md
           - Parallel Lane Prompts: docs/ai/PARALLEL_LANE_PROMPTS.md
           - Ch1 Sidequest Verification Prompt: docs/ai/TASK_PROMPT_ch1_sidequest_verification.md

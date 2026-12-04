@@ -1,7 +1,7 @@
 # UnityChatNovelGame 再開先
 
 会話ログなしで再開するための状態文書。
-作品の追加手順・試遊手順・取り込んだ能力は [docs/HANDOFF.md](docs/HANDOFF.md)、環境・検証条件は [docs/runtime-state.md](docs/runtime-state.md)、監修判断は [docs/SUPERVISOR_REPORT.md](docs/SUPERVISOR_REPORT.md)。
+作品の追加手順・試遊手順は [docs/OPERATOR_WORKFLOW.md](docs/OPERATOR_WORKFLOW.md)、取り込んだ能力と環境・検証条件は [docs/environment.md](docs/environment.md)、監修判断は [docs/SUPERVISOR_REPORT.md](docs/SUPERVISOR_REPORT.md)。
 
 ## 目標と完成条件
 
@@ -33,7 +33,6 @@ WritingPage の作品と NarrativeGen の物語を一つの Unity アドベン�
 
 - direct Unity Web: Web Build Support・公開 gameplay scene・TitleScene からの導線が揃うまで blocked。解消は3条件の整備。
 - Package Manager の `path undefined`: `tools/run-unity.ps1` 経由で起動する（子プロセスにだけ `ALLUSERSPROFILE` を渡す）。
-- 状態文書の統一が途中: [docs/HANDOFF.md](docs/HANDOFF.md)・[docs/runtime-state.md](docs/runtime-state.md) は `mkdocs.yml`・`docs/spec-index.json`・`tools/generate-doc-nav.ps1` が参照する。一本化には参照の付け替えが要り、持ち主の判断を待つ。
 
 ## 引き継ぎ
 

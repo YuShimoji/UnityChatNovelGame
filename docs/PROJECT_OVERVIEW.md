@@ -1,6 +1,6 @@
 # FoundPhone プロジェクト概要
 
-このファイルは変化しにくい俯瞰だけを持つ。ライブ現在地は `docs/HANDOFF.md`、詳細は各正本へ委譲する。
+このファイルは変化しにくい俯瞰だけを持つ。ライブ現在地は `CONTINUATION.md`、詳細は各正本へ委譲する。
 
 ## プロジェクト
 
@@ -10,8 +10,8 @@
 
 ## 判断の入口
 
-- 現在地と次の入口: `docs/HANDOFF.md`
-- 環境・直近検証: `docs/runtime-state.md`
+- 現在地と次の入口: `CONTINUATION.md`
+- 環境・直近検証: `docs/environment.md`
 - 長期の開発軸: `docs/project-context.md`
 - 機能の実装状態: `docs/FEATURE_STATUS_AUDIT.md`
 - 今後の新機能・改善候補: `docs/FEATURE_REGISTRY.md`

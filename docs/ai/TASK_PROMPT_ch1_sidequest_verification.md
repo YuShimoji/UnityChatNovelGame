@@ -12,7 +12,7 @@
 
 ## 目的（この Task で達成すること）
 
-1. **Unity Editor** で `HANDOFF.md` の手動ハンズオン（または `docs/verification/templates/SUBSEQUENT_playthrough_and_tests.md`）に沿い、Ch1 Day1〜3 とサブスレッド（`scout_*` / `annot_*` / `ch1_cond_analysis` 等）を通す。
+1. **Unity Editor** で `CONTINUATION.md` の手動ハンズオン（または `docs/verification/templates/SUBSEQUENT_playthrough_and_tests.md`）に沿い、Ch1 Day1〜3 とサブスレッド（`scout_*` / `annot_*` / `ch1_cond_analysis` 等）を通す。
 2. 結果を次のいずれかに記録する:
    - 問題なし → `docs/verification/` に短い実施日付＋OKメモ、または既存 `2026-04-10-subsequent-completion-report.md` の「手動通し結果」表を更新。
    - 問題あり → `docs/UI_ISSUES.md`（見た目・操作）／`docs/StorySpec/22_subquest_exploration_content.md` §6 と `docs/verification/templates/2026-04-08-ch1-subquest-gap-template.md` の **P0/P1/P2** 表（進行・仕様ギャップ）。
@@ -20,7 +20,7 @@
 
 ## 読む順（最小）
 
-1. `docs/HANDOFF.md`
+1. `CONTINUATION.md`
 2. `docs/StorySpec/22_subquest_exploration_content.md` §4.1・§6
 3. `docs/StorySpec/03a_ch1_section_beats.md`（節↔ID）
 4. `docs/verification/2026-04-10-ch1-day1-3-preflight.md` 節 A（任意・静的）
